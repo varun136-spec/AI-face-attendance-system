@@ -162,16 +162,17 @@ LinkedIn: [Varun S](https://www.linkedin.com/in/varun-s-11b5413b5/)
 If you find this project useful, feel free to explore the repository and share your feedback!
 
 **Note:** This project is developed for educational and demonstration purposes. Use appropriate privacy and consent practices when collecting or processing facial images.
+
 ## Application Screenshots
 
-### Screenshot 1 – login
-![Screenshot 1](screenshots/Screenshot 2026-12-10 212741.png)
+### Screenshot 1 – Login
+![Screenshot 1](<screenshots/Screenshot 2026-12-10 212741.png>)
 
 ### Screenshot 2 – Dashboard
-![Screenshot 2](screenshots/Screenshot 2026-12-10 212847.png)
+![Screenshot 2](<screenshots/Screenshot 2026-12-10 212847.png>)
 
 ### Screenshot 3 – Registration
-![Screenshot 3](screenshots/Screenshot 2026-12-10 213100.png)
+![Screenshot 3](<screenshots/Screenshot 2026-12-10 213100.png>)
 
 ### Screenshot 4 – Student Login
-![Screenshot 4](screenshots/Screenshot 2026-12-10 213151 copy.png)
+![Screenshot 4](<screenshots/Screenshot 2026-12-10 213151 copy.png>)
