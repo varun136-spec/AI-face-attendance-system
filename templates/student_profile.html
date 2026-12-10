@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6fb;
+        }
+
+        .profile-card{
+
+            background:white;
+
+            border-radius:20px;
+
+            padding:35px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+        }
+
+        .profile-header{
+
+            background:linear-gradient(90deg,#0d6efd,#0b5ed7);
+
+            color:white;
+
+            border-radius:20px;
+
+            padding:35px;
+
+            margin-bottom:30px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+        }
+
+        .avatar{
+
+    width:150px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    border:5px solid #0d6efd;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+        .info-title{
+
+            font-weight:bold;
+
+            color:#0d6efd;
+
+        }
+
+        .coming{
+
+            border:2px dashed #ced4da;
+
+            border-radius:15px;
+
+            padding:40px;
+
+            text-align:center;
+
+            background:#fafafa;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container my-5">
+
+    <div class="profile-header text-center">
+
+        <h2>
+
+            <i class="bi bi-person-vcard-fill"></i>
+
+            Student Profile
+
+        </h2>
+
+        <p class="mb-0">
+
+            View complete student information.
+
+        </p>
+
+    </div>
+
+    <div class="profile-card">
+
+        {% if avatar %}
+
+<img
+    src="{{ url_for('student_image', student_id=student[0], filename=avatar) }}"
+    class="avatar"
+    alt="Student Photo">
+
+{% else %}
+
+<div class="avatar">
+
+    <i class="bi bi-person-fill"></i>
+
+</div>
+
+{% endif %}
+
+        <h3 class="text-center mb-4">
+
+            {{ student[1] }}
+
+        </h3>
+
+        <table class="table table-bordered align-middle">
+
+            <tr>
+
+                <th width="220" class="info-title">
+
+                    Student ID
+
+                </th>
+
+                <td>
+
+                    {{ student[0] }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th class="info-title">
+
+                    Name
+
+                </th>
+
+                <td>
+
+                    {{ student[1] }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th class="info-title">
+
+                    Department
+
+                </th>
+
+                <td>
+
+                    {{ student[2] }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th class="info-title">
+
+                    Year
+
+                </th>
+
+                <td>
+
+                    {{ student[3] }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th class="info-title">
+
+                    Section
+
+                </th>
+
+                <td>
+
+                    {{ student[4] }}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th class="info-title">
+
+                    Email
+
+                </th>
+
+                <td>
+
+                    {{ student[5] }}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <br>
+
+        <h4 class="text-center mb-4">
+
+    <i class="bi bi-images"></i>
+
+    Face Gallery
+
+    <div class="text-center mb-4">
+
+    <a href="{{ url_for('upload_images', student_id=student[0]) }}"
+   class="btn btn-primary">
+
+    <i class="bi bi-cloud-upload"></i>
+
+    Upload More Images
+
+</a>
+
+</div>
+
+</h4>
+
+<div class="row">
+
+{% if images %}
+
+    {% for image in images %}
+
+    <div class="col-lg-4 col-md-6 mb-4">
+
+        <div class="card shadow-sm">
+
+            <img
+                src="{{ url_for('student_image', student_id=student[0], filename=image) }}"
+                class="card-img-top"
+                style="height:250px;object-fit:cover;">
+
+            <div class="card-body text-center">
+
+    <strong>{{ image }}</strong>
+
+    <br>
+
+    <a
+        href="{{ url_for('delete_image', student_id=student[0], filename=image) }}"
+        class="btn btn-danger btn-sm mt-2"
+        onclick="return confirm('Are you sure you want to delete this face image?');">
+
+        <i class="bi bi-trash-fill"></i>
+
+        Delete Image
+
+    </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<div class="col-12">
+
+    <div class="alert alert-warning text-center">
+
+        No face images found.
+
+    </div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+        <div class="text-center mt-4">
+
+            <a href="{{ url_for('students') }}"
+               class="btn btn-primary btn-lg">
+
+                <i class="bi bi-arrow-left-circle"></i>
+
+                Back to Students
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

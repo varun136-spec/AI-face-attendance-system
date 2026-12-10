@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Face Recognition Attendance System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, sans-serif;
+        }
+
+        .main-card {
+            max-width: 950px;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .brand-section {
+            background: linear-gradient(135deg, #0d6efd, #084298);
+            color: white;
+            padding: 45px 30px;
+        }
+
+        .brand-icon {
+            font-size: 65px;
+        }
+
+        .login-section {
+            padding: 40px;
+        }
+
+        .portal-icon {
+            font-size: 35px;
+        }
+
+        .form-control {
+            padding: 11px;
+        }
+
+        .portal-link {
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row justify-content-center align-items-center min-vh-100 py-4">
+
+        <div class="col-lg-10">
+
+            <div class="card main-card shadow-lg">
+
+                <div class="row g-0">
+
+                    <!-- LEFT BRAND SECTION -->
+
+                    <div class="col-md-5 brand-section d-flex flex-column justify-content-center text-center">
+
+                        <div class="brand-icon mb-3">
+                            <i class="bi bi-camera-fill"></i>
+                        </div>
+
+                        <h2 class="fw-bold">
+                            AI Face Recognition
+                        </h2>
+
+                        <h4 class="mb-3">
+                            Attendance System
+                        </h4>
+
+                        <p class="text-white-50">
+                            Smart, secure and automated attendance management using facial recognition technology.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RIGHT LOGIN SECTION -->
+
+                    <div class="col-md-7 login-section">
+
+                        <h3 class="fw-bold text-center mb-2">
+                            Welcome Back!
+                        </h3>
+
+                        <p class="text-muted text-center mb-4">
+                            Select your portal to continue
+                        </p>
+
+
+                        <!-- ADMIN LOGIN -->
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <i class="bi bi-shield-lock-fill text-primary portal-icon me-3"></i>
+
+                            <h5 class="fw-bold mb-0">
+                                Admin Login
+                            </h5>
+
+                        </div>
+
+
+                        {% if error %}
+
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+
+                            <strong>Login Failed!</strong><br>
+
+                            {{ error }}
+
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <form action="{{ url_for('login') }}" method="POST">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Username
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="username"
+                                    placeholder="Enter admin username"
+                                    autocomplete="username"
+                                    required>
+
+                            </div>
+
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    name="password"
+                                    placeholder="Enter admin password"
+                                    autocomplete="current-password"
+                                    required>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100 py-2">
+
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+                                Admin Login
+
+                            </button>
+
+                        </form>
+
+
+                        <hr class="my-4">
+
+
+                        <!-- STUDENT PORTAL -->
+
+                        <div class="text-center">
+
+                            <i class="bi bi-mortarboard-fill text-success portal-icon"></i>
+
+                            <h5 class="fw-bold mt-2">
+                                Student Portal
+                            </h5>
+
+                            <p class="text-muted small">
+                                Access your personal attendance dashboard.
+                            </p>
+
+
+                            <a
+                                href="{{ url_for('student_login') }}"
+                                class="btn btn-success w-100 py-2 mb-3">
+
+                                <i class="bi bi-person-fill me-2"></i>
+                                Student Login
+
+                            </a>
+
+
+                            <p class="small mb-0">
+
+                                New student?
+
+                                <a
+                                    href="{{ url_for('student_register') }}"
+                                    class="portal-link text-primary">
+
+                                    Create an Account
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="text-center text-white-50 small mt-3">
+
+                AI Face Recognition Attendance Management System
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
